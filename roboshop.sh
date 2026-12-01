@@ -5,13 +5,13 @@ DOMAIN_NAME="srikanth865.online" # replace with your domain name
 
 for instance in $@
 do
-    echo "Launching instance: $instance"
+    echo "Launching instance: $instance" #we pass in CLI by like sh roboshop.sh redis mongodb
     INSTANCE_ID=$(aws ec2 run-instances \
         --image-id ami-0220d79f3f480ecf5 \
         --instance-type t3.micro \
         --security-groups "roboshop-common" "roboshop-$instance" \
         --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
-        --query 'Instances[0].InstanceId' \
+        --query 'Instances[0].InstanceId' \   #we query  the id and storing in variable sdynamically
         --output text
     )
     echo "Instance ID: $INSTANCE_ID"

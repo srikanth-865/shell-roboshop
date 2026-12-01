@@ -2,9 +2,9 @@
 # we just giving logfolder to root access
 LOGS_FOLDER="/var/log/roboshop"
 sudo mkdir -p $LOGS_FOLDER
-sudo chown -R ec2-user:ec2-user $LOGS_FOLDER
+sudo chown -R ec2-user:ec2-user $LOGS_FOLDER   #changing owner and group to ec2-user for running ec2-user also recursively for entire directory all subdirectory also
 sudo chmod -R 755 $LOGS_FOLDER
-LOGS_FILE="$LOGS_FOLDER/$0.log"
+LOGS_FILE="$LOGS_FOLDER/$0.log"  #log file also creating
 
 USERID=$(id -u)
 R="\e[31m"
